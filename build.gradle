@@ -1,0 +1,101 @@
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+    id 'org.spongepowered.mixin' version '0.7.+'
+}
+
+version = '1.0.0'
+group = 'com.noadvancements'
+
+base {
+    archivesName = 'noadvancements'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+
+    copyIdeResources = true
+
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+
+            mods {
+                noadvancements {
+                    source sourceSets.main
+                }
+            }
+        }
+
+        client {
+            property 'forge.enabledGameTestNamespaces', 'noadvancements'
+            arg "-mixin.config=noadvancements.mixins.json"
+        }
+
+        server {
+            property 'forge.enabledGameTestNamespaces', 'noadvancements'
+            arg "-mixin.config=noadvancements.mixins.json"
+            args '--nogui'
+        }
+
+        gameTestServer {
+            property 'forge.enabledGameTestNamespaces', 'noadvancements'
+        }
+
+        data {
+            workingDirectory project.file('run-data')
+
+            args '--mod', 'noadvancements', '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
+        }
+    }
+}
+
+sourceSets.main.resources { srcDir 'src/generated/resources' }
+
+repositories {
+    maven { url = "https://maven.sponge.org/repository/maven-public/" }
+    flatDir { dirs 'libs' }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.10'
+
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+
+    // Optional compile-only dependency for Patchouli compatibility mixin
+    // Place Patchouli jar in libs/ folder
+    compileOnly fileTree(dir: 'libs', include: ['Patchouli*.jar'])
+}
+
+mixin {
+    add sourceSets.main, "noadvancements.refmap.json"
+    config "noadvancements.mixins.json"
+}
+
+jar {
+    manifest {
+        attributes([
+            "Specification-Title"     : "noadvancements",
+            "Specification-Vendor"    : "noadvancements",
+            "Specification-Version"   : "1",
+            "Implementation-Title"    : project.name,
+            "Implementation-Version"  : project.jar.archiveVersion,
+            "Implementation-Vendor"   : "noadvancements",
+            "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
+            "MixinConfigs"            : "noadvancements.mixins.json"
+        ])
+    }
+
+    finalizedBy 'reobfJar'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

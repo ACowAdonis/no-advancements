@@ -1,0 +1,35 @@
+modLoader = "javafml"
+loaderVersion = "[47,)"
+license = "MIT"
+
+[[mixins]]
+config = "noadvancements.mixins.json"
+
+[[mods]]
+modId = "noadvancements"
+version = "${file.jarVersion}"
+displayName = "No Advancements"
+description = '''
+Disables the Minecraft advancement system for improved performance.
+
+Features:
+- Disable trigger checks (~9% CPU savings)
+- Optionally prevent advancement loading (memory + startup savings)
+- Hide advancement GUI (cosmetic)
+- Configurable via noadvancements.toml
+'''
+authors = "acow"
+
+[[dependencies.noadvancements]]
+modId = "forge"
+mandatory = true
+versionRange = "[47,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.noadvancements]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.20.1,1.21)"
+ordering = "NONE"
+side = "BOTH"

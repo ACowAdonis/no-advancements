@@ -1,0 +1,13 @@
+{
+    "required": false,
+    "package": "com.noadvancements.mixin",
+    "compatibilityLevel": "JAVA_17",
+    "minVersion": "0.8",
+    "client": [
+        "PatchouliCompatMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 0
+    },
+    "refmap": "noadvancements.refmap.json"
+}

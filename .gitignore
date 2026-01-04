@@ -1,0 +1,26 @@
+# Gradle
+.gradle/
+build/
+out/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+bin/
+
+# Runtime
+run/
+run-data/
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Mixin
+*.refmap.json
